@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1020">
+<title>X1AM01B 的个人主页</title>
+<style>
+  :root {
+    --indigo: #6366f1;
+    --violet: #8b5cf6;
+    --text: #eef1f8;
+    --text-dim: rgba(238, 241, 248, .62);
+    --text-faint: rgba(238, 241, 248, .4);
+    --line: rgba(255, 255, 255, .13);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+            "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    --ease: cubic-bezier(.4, 0, .2, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: #0b1020;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .bg::before, .bg::after {
+    content: ""; position: absolute;
+    width: 58vmax; height: 58vmax; border-radius: 50%;
+    filter: blur(72px); opacity: .45;
+  }
+  .bg::before {
+    top: -24vmax; left: -16vmax;
+    background: radial-gradient(circle at 50% 50%, var(--indigo), transparent 68%);
+  }
+  .bg::after {
+    bottom: -26vmax; right: -18vmax;
+    background: radial-gradient(circle at 50% 50%, var(--violet), transparent 68%);
+  }
+
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: 560px; }
+
+  .card {
+    padding: 34px 32px 26px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(17, 23, 43, .66);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px -18px rgba(0,0,0,.7);
+    animation: rise .5s var(--ease) both;
+  }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+  header { display: flex; align-items: center; gap: 13px; margin-bottom: 6px; }
+
+  .mark {
+    flex: none; width: 44px; height: 44px; border-radius: 13px;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 15px; letter-spacing: .5px; color: #fff;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    box-shadow: 0 6px 18px -6px rgba(99,102,241,.8);
+  }
+
+  h1 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.3px; }
+  header p { margin: 1px 0 0; font-size: 13px; color: var(--text-faint); }
+
+  .lead { margin: 18px 0 22px; color: var(--text-dim); font-size: 14px; }
+  .lead code {
+    padding: 1px 6px; border-radius: 5px; font-size: 13px;
+    background: rgba(255,255,255,.08); color: #c7d2fe;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .section-title {
+    margin: 0 0 11px; font-size: 12px; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-faint);
+  }
+
+  .projects { display: grid; gap: 11px; }
+
+  .project {
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.045);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .18s var(--ease), background .18s var(--ease),
+                border-color .18s var(--ease), box-shadow .18s var(--ease);
+  }
+
+  .project:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,.08);
+    border-color: rgba(99,102,241,.5);
+    box-shadow: 0 14px 30px -14px rgba(99,102,241,.75);
+  }
+
+  .project:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+
+  .icon {
+    flex: none; width: 40px; height: 40px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.07);
+    color: #c7d2fe;
+  }
+
+  .icon svg { width: 20px; height: 20px; }
+
+  .project .body { min-width: 0; flex: 1; }
+  /* 必须显式 display:block：这两个是 span，默认行内流会把标题与描述挤在同一行 */
+  .project .name { display: block; font-size: 15px; font-weight: 600; }
+  .project .desc { display: block; margin-top: 1px; font-size: 12.5px; color: var(--text-faint); line-height: 1.55; }
+
+  .arrow { flex: none; color: var(--text-faint); transition: transform .18s var(--ease), color .18s var(--ease); }
+  .project:hover .arrow { transform: translateX(3px); color: var(--indigo); }
+
+  footer {
+    margin-top: 22px; padding-top: 15px;
+    border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 12px; color: var(--text-faint);
+  }
+
+  .logout {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 11px;
+    background: transparent;
+    color: var(--text-faint);
+    font: inherit; font-size: 12px;
+    cursor: pointer;
+    transition: color .16s var(--ease), border-color .16s var(--ease), background .16s var(--ease);
+  }
+
+  .logout:hover { color: var(--text); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.06); }
+  .logout:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; }
+    * { transition-duration: .01ms !important; }
+  }
+
+  @media (max-width: 440px) {
+    .card { padding: 26px 20px 20px; border-radius: 16px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="card">
+    <header>
+      <span class="mark" aria-hidden="true">X1</span>
+      <div>
+        <h1>👋 欢迎来到 X1AM01B 的个人主页</h1>
+        <p>这里是 <code>3232132.xyz</code> 的栖息地</p>
+      </div>
+    </header>
+
+    <p class="lead">我的项目：</p>
+
+    <div class="projects">
+      <a class="project" href="https://X1AM01B.github.io/emotion-chat-frontend/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-2.8-.4L4 21l1.4-3.9A8.2 8.2 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+        </span>
+        <span class="body">
+          <span class="name">心理咨询聊天助手</span>
+          <span class="desc">多会话的情绪支持对话，可查看历史记录</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" width="17" height="17" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="project" href="http://8.156.76.161/pubmed/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><rect x="5" y="12" width="3.4" height="6" rx="1"/>
+            <rect x="10.3" y="8" width="3.4" height="10" rx="1"/>
+            <rect x="15.6" y="4" width="3.4" height="14" rx="1"/>
+          </svg>
+        </span>
+        <span class="body">
+          <span class="name">PubMed 领域文献计量分析</span>
+          <span class="desc">输入关键词，自动完成检索、期刊指标匹配、词云与中文综述</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" width="17" height="17" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <footer>
+      <span>© 2026 X1AM01B</span>
+      <button type="button" class="logout" id="logout">退出登录</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const TOKEN_KEY = 'x1am01b.auth';
+
+  // 轻量门禁：没登录就回登录页。
+  // 说明：这是纯静态页面，任何人直接访问 home.html 都能看到内容，
+  // 该跳转只用于让"登录 → 进入"的动线连贯，不构成访问控制。
+  let logged = false;
+  try {
+    logged = !!(localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY));
+  } catch (e) { logged = false; }
+
+  if (!logged) {
+    location.replace('index.html?from=home');
+  }
+
+  document.getElementById('logout').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+    } catch (e) { /* 忽略 */ }
+    location.href = 'index.html';
+  });
+})();
+</script>
+</body>
+</html>
